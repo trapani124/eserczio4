@@ -1,0 +1,68 @@
+<html>
+
+    <head>
+        <title>SquareNumber</title>
+    </head>
+
+    <body>
+        
+    <p>dati i tre numeri trova il maggiore e i loro quadrati.
+    </p>
+
+        <div>
+            <input type="number" name="n1" id="n1">
+            <input type="number" name="n2" id="n2">
+            <input type="number" name="n3" id="n3">
+            <button onclick="squareCalcMax()">SquareGreater</button>
+        </div>
+
+        <script>
+            function squareCalcMax(a, b, c){
+                let num1=Number(document.getElementById("n1").value);
+                let num2=Number(document.getElementById("n2").value);
+                let num3=Number(document.getElementById("n3").value);
+
+                let s1 = num1 * num1;
+                let s2 = num2 * num2;
+                let s3 = num3 * num3;
+
+                 let max;
+                max = Max(s1, s2, s3)
+
+                
+
+                document.getElementById("result1").innerHTML="The greater number is "+max;
+
+                document.getElementById("result2").innerHTML="Square one is "+s1+"<br>"+"Square two is "+s2+"<br>"+"Square three is "+s3;
+
+
+                if (
+                    (s1 + s2 === s3)
+                )
+                 {
+                    document.getElementById("result3").innerHTML="This is a pythagorean triple"
+                 }
+                else{
+                    document.getElementById("result3").innerHTML="This isn't a pythagorean triple"
+                }
+
+            }
+
+            function Max(a, b, c){
+                let max=a;
+                if (b>max) max=b;
+                if (c>max) max=c;
+                return max;
+            }
+            
+
+        </script>
+
+         <p id="result1"></p>
+         <p id="result2"></p>
+         <p id="result3"></p>
+
+
+    </body>
+
+</html>
